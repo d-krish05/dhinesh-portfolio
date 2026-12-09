@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='light'] {
+  --c-bg: 247 247 251;       /* Porcelain */
+  --c-surface: 255 255 255;
+  --c-fg: 23 23 37;          /* Deep Ink */
+  --c-muted: 98 98 120;
+  --c-line: 233 231 242;     /* Soft Grey */
+  --c-accent: 121 85 245;    /* Electric Violet */
+  --c-on-accent: 255 255 255;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --c-bg: 23 23 37;
+  --c-surface: 33 33 52;
+  --c-fg: 247 247 251;
+  --c-muted: 176 176 198;
+  --c-line: 52 52 76;
+  --c-accent: 168 140 255;
+  --c-on-accent: 23 23 37;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-bg text-fg font-body antialiased;
+    overflow-x: hidden;
+    transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  :focus-visible { outline: 2px solid rgb(var(--c-accent)); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: #D9C8FF; color: #171725; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12; }
+  .section-y { @apply py-24 sm:py-32; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Section tones: a section can switch palette locally ---------- */
+.tone-ink {
+  --c-bg: 23 23 37;
+  --c-surface: 33 33 52;
+  --c-fg: 247 247 251;
+  --c-muted: 176 176 198;
+  --c-line: 52 52 76;
+  --c-accent: 168 140 255;
+  --c-on-accent: 23 23 37;
+  color-scheme: dark;
+}
+.tone-tint {
+  --c-bg: 240 236 252; /* Lavender wash */
+  --c-surface: 255 255 255;
+  --c-line: 217 200 255;
+}
+[data-theme='dark'] .tone-tint {
+  --c-bg: 29 29 46;
+  --c-surface: 38 38 60;
+  --c-line: 58 58 86;
+}
+.tone-ink,
+.tone-tint {
+  background-color: rgb(var(--c-bg));
+  color: rgb(var(--c-fg));
+}
+
+/* ---------- Page-level details ---------- */
+section[id] { scroll-margin-top: 0; }
+section[id]:focus { outline: none; }
+
+/* Smooth colour change when the theme is toggled (only while the class is present) */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    fill 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Editorial serif accent, used sparingly */
+.serif-italic { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+
+/* ---------- Illustration motion (CSS keyframes, switched off by the reduced-motion rule above) ---------- */
+@keyframes breathe { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.012); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.svg-anim { transform-box: fill-box; transform-origin: center; }
+.anim-breathe { animation: breathe 5s ease-in-out infinite; }
+.anim-blink { animation: blink 5.5s ease-in-out infinite; }
+.anim-float { animation: floaty 7s ease-in-out infinite; }
+.anim-float-slow { animation: floaty 9s ease-in-out infinite reverse; }
+.anim-spin { animation: spin-slow 60s linear infinite; }
+
+/* ---------- Technology logos ---------- */
+/* --brand / --brand-dark are set inline from src/utils/techIcons.js */
+.brand-scope { --bc: var(--brand, rgb(var(--c-accent))); }
+[data-theme='dark'] .brand-scope,
+.tone-ink .brand-scope { --bc: var(--brand-dark, var(--brand, rgb(var(--c-accent)))); }
+.tech-logo { color: var(--bc); }
+
+/* Staggered, asymmetrical skill grid (margins, so framer-motion's transforms are not overridden) */
+.skill-grid > li:nth-child(2n) { margin-top: 1.5rem; }
+@media (min-width: 640px) {
+  .skill-grid > li:nth-child(2n) { margin-top: 0; }
+  .skill-grid > li:nth-child(3n + 2) { margin-top: 1.75rem; }
+  .skill-grid > li:nth-child(3n) { margin-top: 0.5rem; }
+}
+@media (min-width: 1280px) {
+  .skill-grid > li:nth-child(3n + 2),
+  .skill-grid > li:nth-child(3n) { margin-top: 0; }
+  .skill-grid > li:nth-child(4n + 2) { margin-top: 2rem; }
+  .skill-grid > li:nth-child(4n + 3) { margin-top: 0.75rem; }
+  .skill-grid > li:nth-child(4n + 4) { margin-top: 3.25rem; }
+}
+
+/* Horizontal chip rail without a visible scrollbar */
+.rail { scrollbar-width: none; -ms-overflow-style: none; }
+.rail::-webkit-scrollbar { display: none; }
+
+/* ---------- Journey and Creative Corner ---------- */
+/* Outlined text. The variable font has overlapping contours, so a plain stroke also draws lines inside the letters.
+   Painting the stroke first and filling with the section background hides those inner lines and keeps the clean outer edge. */
+.text-outline { color: rgb(var(--c-bg)); -webkit-text-stroke: 3px var(--stroke, rgb(var(--c-fg))); paint-order: stroke fill; }
+@keyframes eq { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.42); } }
+.anim-eq { transform-box: fill-box; transform-origin: 50% 100%; animation: eq 2.6s ease-in-out infinite; }
+@media (min-width: 640px) {
+  .subject-grid > li:nth-child(even) { margin-top: 1.75rem; }
+}
+
+/* ---------- Contact and Footer ---------- */
+:root, [data-theme='light'] { --c-danger: 180 35 24; }   /* error text: >= 5:1 on porcelain and lavender */
+[data-theme='dark'] { --c-danger: 255 138 138; }          /* >= 7:1 on the dark surfaces */
+@keyframes draw { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+.anim-draw { stroke-dasharray: 40; animation: draw 0.7s ease-out 0.1s both; }
+/* Footer wordmark: outlined letters that fill on hover */
+.wordmark-letter { color: rgb(var(--c-bg)); -webkit-text-stroke: 3px rgb(var(--c-muted) / 0.6); paint-order: stroke fill; transition: color 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.wordmark-letter:hover { color: rgb(var(--c-fg)); }
+
+/* ---------- Accessible accent TEXT ----------
+   The brand violet (#7955F5) is 4.4:1 on porcelain and 4.1:1 on the lavender wash: fine for fills, icons and large
+   shapes, too weak for small text. Accent-coloured text therefore uses this deeper violet in light surfaces
+   (>= 5.6:1) and the existing light violet on dark ones. Fills (bg-accent, borders, icons' own fills) are unchanged. */
+:root, [data-theme='light'] { --c-accent-text: 98 62 220; }
+[data-theme='dark'], .tone-ink { --c-accent-text: 168 140 255; }
+.text-accent { color: rgb(var(--c-accent-text)); }
+.hover\:text-accent:hover { color: rgb(var(--c-accent-text)); }
+
+/* Decorative watermark text lives in CSS, not in the page text, so it is never read, copied or contrast-checked. */
+.ghost-numeral::before { content: attr(data-numeral); }
