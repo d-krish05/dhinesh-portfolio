@@ -16,7 +16,7 @@
 const experience = {
   title: 'Experience',
   showWhenEmpty: true, // false hides the whole block until there is an entry
-  emptyMessage: 'No experience is listed yet. Work, internships and other roles will appear here when they are added.',
+  emptyMessage: 'A Fresher Buddy !, Ready for Experience s.',
   items: [],
 };
 
