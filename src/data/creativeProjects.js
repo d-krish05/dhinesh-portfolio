@@ -29,7 +29,7 @@ const creative = {
       summary: 'A Fantasy 2D anime-style cinematic animation project.',
       facts: [
         { label: 'Format', value: '2D anime-style cinematic animation' },
-        { label: 'Length', value: 'Roughly three minutes' },
+        { label: 'Genre', value: 'Fantasy Short Film' },
       ],
       links: [],
       layout: 'frame',
