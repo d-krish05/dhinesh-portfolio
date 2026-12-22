@@ -26,7 +26,7 @@ const creative = {
       title: 'AGNIVAN',
       typeLabel: 'Animation project',
       status: null, // completion is not stated in the brief; set when confirmed
-      summary: 'A roughly three-minute 2D anime-style cinematic animation project.',
+      summary: 'A Fantasy 2D anime-style cinematic animation project.',
       facts: [
         { label: 'Format', value: '2D anime-style cinematic animation' },
         { label: 'Length', value: 'Roughly three minutes' },
